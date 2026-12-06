@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动驾驶科普网页测试</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 16px;
+      background: #f3f6fa;
+      color: #142740;
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 28rem;
+      padding: clamp(18px, 6vw, 32px);
+      border: 1px solid #d7e0ea;
+      border-radius: 12px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #174e9c;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #142740;
+      outline-offset: 3px;
+    }
+
+    #result {
+      margin-top: 12px;
+      color: #194c37;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>自动驾驶科普网页测试</h1>
+    <p>恭喜！你已经成功通过手机扫码访问网页。</p>
+    <button id="test-button" type="button">点击测试</button>
+    <p id="result" role="status">已点击 0 次</p>
+  </main>
+
+  <script>
+    const testButton = document.getElementById('test-button');
+    const result = document.getElementById('result');
+    let clickCount = 0;
+
+    testButton.addEventListener('click', () => {
+      clickCount += 1;
+      result.textContent = `JavaScript交互正常！已点击 ${clickCount} 次`;
+    });
+  </script>
+</body>
+</html>
